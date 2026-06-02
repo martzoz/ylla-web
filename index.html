@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YLLA // MART</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <span class="logo">YLLA.XYZ</span>
+      <a href="/" class="active">HOME</a>
+      <a href="/about">ABOUT</a>
+      <a href="/projects">PROJECTS</a>
+      <a href="/cv">CV</a>
+      <a href="https://radio.ylla.xyz" target="_blank">RADIO ↗</a>
+    </nav>
+
+    <main style="padding: 80px 0 40px;">
+      <!-- Identity -->
+      <div style="margin-bottom: 64px;">
+        <div style="font-size: 9px; letter-spacing: 0.4em; color: var(--ink-dim); margin-bottom: 12px;">
+          UNIT DESIGNATION
+        </div>
+        <h1 style="font-size: clamp(32px, 6vw, 56px); color: var(--gold); letter-spacing: 0.08em; line-height: 1.1;" class="cursor">
+          MART
+        </h1>
+        <div style="font-size: 11px; letter-spacing: 0.25em; color: var(--ink-dim); margin-top: 8px;">
+          // martzoz &nbsp;·&nbsp; CS @ NTNU &nbsp;·&nbsp; Trondheim, NO
+        </div>
+      </div>
+
+      <!-- Bio -->
+      <div class="panel bracketed" style="max-width: 600px; margin-bottom: 48px;">
+        <div class="panel-header">ABOUT</div>
+        <p style="font-size: 13px; line-height: 1.8; color: var(--ink-dim);">
+          I build things. Some of them work.<br/>
+          CS student. Linux tinkerer. Self-hoster.<br/>
+          Interested in systems, networks, and making computers do things they weren't supposed to.
+        </p>
+      </div>
+
+      <!-- Radio widget -->
+      <div class="panel" style="max-width: 600px; margin-bottom: 48px;" id="radio-widget">
+        <div class="panel-header">YLLA // AUDIO &nbsp;·&nbsp; LIVE STREAM</div>
+        <div id="radio-status" style="font-size: 12px; color: var(--ink-dim);">
+          // CONNECTING...
+        </div>
+        <div style="margin-top: 12px;">
+          <a href="https://radio.ylla.xyz" class="btn" target="_blank">→ LISTEN LIVE</a>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div style="margin-bottom: 48px;">
+        <div style="font-size: 9px; letter-spacing: 0.4em; color: var(--ink-dim); margin-bottom: 20px;">
+          ACTIVE PROJECTS
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 1px;">
+          <a href="/projects/ylla-audio" style="display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border2); color: var(--ink); transition: color 0.2s;">
+            <span class="tag gold">ACTIVE</span>
+            <span style="flex: 1; font-size: 12px; letter-spacing: 0.05em;">YLLA // AUDIO</span>
+            <span style="font-size: 10px; color: var(--ink-dim);">self-hosted radio station</span>
+            <span style="color: var(--gold-dim);">→</span>
+          </a>
+          <a href="/projects/yorha-hud" style="display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border2); color: var(--ink); transition: color 0.2s;">
+            <span class="tag gold">ACTIVE</span>
+            <span style="flex: 1; font-size: 12px; letter-spacing: 0.05em;">YORHA HUD</span>
+            <span style="font-size: 10px; color: var(--ink-dim);">quickshell desktop environment</span>
+            <span style="color: var(--gold-dim);">→</span>
+          </a>
+        </div>
+      </div>
+
+    </main>
+
+    <footer>
+      <span>YLLA.XYZ // MART</span>
+      <span id="footer-time"></span>
+    </footer>
+  </div>
+
+  <script src="/js/scramble.js"></script>
+  <script src="/js/noise.js"></script>
+  <script>
+    // Radio status widget
+    fetch('https://radio.ylla.xyz/api/status')
+      .then(r => r.json())
+      .then(d => {
+        const el = document.getElementById('radio-status')
+        if (d.song) {
+          el.innerHTML = `
+            <div style="color: var(--gold); font-size: 13px; margin-bottom: 4px;">${d.song.title || '—'}</div>
+            <div style="font-size: 10px; letter-spacing: 0.1em;">${d.song.artist || ''}</div>
+            <div style="font-size: 9px; color: var(--ink-dim); margin-top: 4px; letter-spacing: 0.15em;">
+              ${d.state === 'play' ? '▶ PLAYING' : '■ STOPPED'}
+            </div>
+          `
+        } else {
+          el.textContent = '// NO TRANSMISSION'
+        }
+      })
+      .catch(() => {
+        document.getElementById('radio-status').textContent = '// SIGNAL LOST'
+      })
+
+    // Footer clock
+    const ft = document.getElementById('footer-time')
+    const tick = () => ft.textContent = new Date().toLocaleTimeString('en-GB', { hour12: false })
+    tick(); setInterval(tick, 1000)
+  </script>
+</body>
+</html>
